@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="hitungKomisi"/>
+        <attribute name="authors" value="asus"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2025-10-25 02:03:17 PM"/>
+        <attribute name="created" value="YXN1cztMQVBUT1AtQjJJM0RST1Q7MjAyNS0xMC0yNTswMTo0MDowNSBQTTsyNzc3"/>
+        <attribute name="edited" value="YXN1cztMQVBUT1AtQjJJM0RST1Q7MjAyNS0xMC0yNTswMjowMzoxNyBQTTsxOzI4ODg="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="penjualan, komisi" type="Real" array="False" size=""/>
+            <declare name="Batas, komisiSatu, komisiDua" type="Real" array="False" size=""/>
+            <assign variable="Batas" expression="500000"/>
+            <assign variable="komisiSatu" expression="0.10"/>
+            <assign variable="komisiDua" expression="0.15"/>
+            <output expression="&quot;Masukkan total penjualan (Rp): &quot;" newline="True"/>
+            <input variable="penjualan"/>
+            <if expression="penjualan &lt;= Batas">
+                <then>
+                    <assign variable="komisi" expression="penjualan * komisiSatu"/>
+                </then>
+                <else>
+                    <declare name="komisiAwal, sisaPenjualan, komisiSisa" type="Real" array="False" size=""/>
+                    <assign variable="komisiAwal" expression="Batas * komisiSatu"/>
+                    <assign variable="sisaPenjualan" expression="penjualan - Batas"/>
+                    <assign variable="komisiSisa" expression="sisaPenjualan * komisiDua"/>
+                    <assign variable="komisi" expression="komisiAwal + komisiSisa"/>
+                </else>
+            </if>
+            <output expression="&quot;Total komisi yang diterima: &quot; &amp; komisi" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>

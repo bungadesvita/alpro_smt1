@@ -1,0 +1,103 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="indeksPrestasi"/>
+        <attribute name="authors" value=""/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2025-10-25 06:30:49 AM"/>
+        <attribute name="created" value="2025-10-25 06:10:10 AM"/>
+        <attribute name="edited" value="2025-10-25 06:15:40 AM"/>
+        <attribute name="edited" value="YXN1cztMQVBUT1AtQjJJM0RST1Q7MjAyNS0xMC0yNTswNjozMDo0OSBBTTsxOzI4ODI="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="totalSks" type="Integer" array="False" size=""/>
+            <declare name="totalBobot" type="Real" array="False" size=""/>
+            <declare name="ip" type="Real" array="False" size=""/>
+            <declare name="lagi" type="String" array="False" size=""/>
+            <assign variable="totalSks" expression="0"/>
+            <assign variable="totalBobot" expression="0.0"/>
+            <assign variable="ip" expression="0.0"/>
+            <do expression="lagi == &quot;Y&quot;">
+                <declare name="namaMatkul" type="String" array="False" size=""/>
+                <declare name="sks" type="Integer" array="False" size=""/>
+                <declare name="nilaiIndeks" type="String" array="False" size=""/>
+                <declare name="angkaMutu" type="Real" array="False" size=""/>
+                <output expression="&quot;Masukkan nama mata kuliah: &quot;" newline="True"/>
+                <input variable="namaMatkul"/>
+                <output expression="&quot;Masukkan besar SKS: &quot;" newline="True"/>
+                <input variable="sks"/>
+                <output expression="&quot;Masukkan nilai indeks (A, AB, B, BC, C, D, E): &quot;" newline="True"/>
+                <input variable="nilaiIndeks"/>
+                <assign variable="nilaiIndeks" expression="nilaiIndeks"/>
+                <if expression="nilaiIndeks == &quot;A&quot;">
+                    <then>
+                        <assign variable="angkaMutu" expression="4.0"/>
+                    </then>
+                    <else>
+                        <if expression="nilaiIndeks == &quot;AB&quot;">
+                            <then>
+                                <assign variable="angkaMutu" expression="3.5"/>
+                            </then>
+                            <else>
+                                <if expression="nilaiIndeks == &quot;B&quot;">
+                                    <then>
+                                        <assign variable="angkaMutu" expression="3.0"/>
+                                    </then>
+                                    <else>
+                                        <if expression="nilaiIndeks == &quot;BC&quot;">
+                                            <then>
+                                                <assign variable="angkaMutu" expression="2.5"/>
+                                            </then>
+                                            <else>
+                                                <if expression="nilaiIndeks == &quot;C&quot;">
+                                                    <then>
+                                                        <assign variable="angkaMutu" expression="2.0"/>
+                                                    </then>
+                                                    <else>
+                                                        <if expression="nilaiIndeks == &quot;D&quot;">
+                                                            <then>
+                                                                <assign variable="angkaMutu" expression="1.0"/>
+                                                            </then>
+                                                            <else>
+                                                                <if expression="nilaiIndeks == &quot;E&quot;">
+                                                                    <then>
+                                                                        <assign variable="angkaMutu" expression="0.0"/>
+                                                                    </then>
+                                                                    <else>
+                                                                        <output expression="&quot;Nilai indeks tidak valid, SKS tidak dihitung.&quot;" newline="True"/>
+                                                                        <assign variable="sks" expression="0"/>
+                                                                    </else>
+                                                                </if>
+                                                            </else>
+                                                        </if>
+                                                    </else>
+                                                </if>
+                                            </else>
+                                        </if>
+                                    </else>
+                                </if>
+                            </else>
+                        </if>
+                    </else>
+                </if>
+                <assign variable="totalBobot" expression="totalBobot + (sks * angkaMutu)"/>
+                <assign variable="totalSks" expression="totalSks + sks"/>
+                <output expression="&quot;Input mata kuliah lagi [Y/N]? :&quot;" newline="True"/>
+                <input variable="lagi"/>
+                <assign variable="lagi" expression="lagi"/>
+            </do>
+            <if expression="totalSks &gt; 0">
+                <then>
+                    <assign variable="ip" expression="totalBobot / totalSks"/>
+                </then>
+                <else/>
+            </if>
+            <output expression="&quot;-------------------------------------&quot;" newline="True"/>
+            <output expression="&quot;Total SKS anda: &quot; &amp; totalSks" newline="True"/>
+            <output expression="&quot;Total bobot ( SKS x angka mutu): &quot; &amp; totalBobot" newline="True"/>
+            <output expression="&quot;IP anda: &quot; &amp; ip" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>

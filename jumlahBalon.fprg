@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="jumlahBalon"/>
+        <attribute name="authors" value="asus"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2025-10-19 10:01:26 PM"/>
+        <attribute name="created" value="YXN1cztMQVBUT1AtQjJJM0RST1Q7MjAyNS0xMC0xOTswOToxNzowMSBQTTsyNzg4"/>
+        <attribute name="edited" value="YXN1cztMQVBUT1AtQjJJM0RST1Q7MjAyNS0xMC0xOTsxMDowMToyNiBQTTsxOzI4ODg="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="totalBalon, jumlahHijau, jumlahKuning, jumlahBiru, jumlahInput" type="Integer" array="False" size=""/>
+            <declare name="warnaInput, lagi" type="String" array="False" size=""/>
+            <assign variable="totalBalon" expression="0"/>
+            <assign variable="jumlahHijau" expression="0"/>
+            <assign variable="jumlahKuning" expression="0"/>
+            <assign variable="jumlahBiru" expression="0"/>
+            <do expression="lagi == &quot;Y&quot; OR lagi == &quot;y&quot;">
+                <output expression="&quot;Masukkan warna balon [H/K/B]: &quot;" newline="True"/>
+                <input variable="warnaInput"/>
+                <output expression="&quot;Masukkan jumlah balon: &quot;" newline="True"/>
+                <input variable="jumlahInput"/>
+                <assign variable="totalBalon" expression="totalBalon + jumlahInput"/>
+                <if expression="warnaInput == &quot;H&quot; OR warnaInput == &quot;h&quot;">
+                    <then>
+                        <assign variable="jumlahHijau" expression="jumlahHijau + jumlahInput"/>
+                    </then>
+                    <else>
+                        <if expression="warnaInput == &quot;K&quot; OR warnaInput == &quot;k&quot;">
+                            <then>
+                                <assign variable="jumlahKuning" expression="jumlahKuning + jumlahInput"/>
+                            </then>
+                            <else>
+                                <if expression="warnaInput == &quot;B&quot; OR warnaInput == &quot;b&quot;">
+                                    <then>
+                                        <assign variable="jumlahBiru" expression="jumlahBiru + jumlahInput"/>
+                                    </then>
+                                    <else/>
+                                </if>
+                            </else>
+                        </if>
+                    </else>
+                </if>
+                <output expression="&quot;Input lagi [Y/N]? &quot;" newline="True"/>
+                <input variable="lagi"/>
+            </do>
+            <output expression="&quot;Total yang di-entry = &quot; &amp; totalBalon" newline="True"/>
+            <output expression="&quot;Jumlah balon berwarna HIJAU = &quot; &amp; jumlahHijau" newline="True"/>
+            <output expression="&quot;Jumlah balon berwarna KUNING = &quot; &amp; jumlahKuning" newline="True"/>
+            <output expression="&quot;Jumlah balon berwarna BIRU = &quot; &amp; jumlahBiru" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>
